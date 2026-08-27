@@ -3,7 +3,7 @@
 // and the escalation queue). Consumer #1 is scripts/review-escalations.js,
 // a plain CLI hitting the same HTTP API. This is the genuine second
 // consumer that makes MCP worth building here at all — see
-// docs/interview-briefs/06-mcp-decision.md for the honest "weak case
+// docs/design-notes/06-mcp-decision.md for the honest "weak case
 // otherwise" reasoning that gated this.
 //
 // Talks to the running server's HTTP API (same PIPELINE_BASE_URL contract

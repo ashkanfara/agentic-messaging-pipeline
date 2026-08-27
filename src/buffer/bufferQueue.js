@@ -1,10 +1,9 @@
 // DESIGNED, NOT DEPLOYED.
 //
 // This module is the async ingest/batch-reply redesign referenced
-// throughout the docs. It exists as tested code you can point to, but it is
-// NOT wired into src/routing/router.js or src/server/index.js, and no
-// claim in this repo should ever imply it is running in any live path.
-// State that distinction explicitly if this comes up in an interview.
+// throughout the docs. It is real, tested code, but it is NOT wired into
+// src/routing/router.js or src/server/index.js — nothing in this repo
+// should ever imply it is running in any live path.
 //
 // WHY IT WAS DESIGNED: the proven baseline (router.js) replies to each
 // inbound message immediately and independently. Two real failure modes

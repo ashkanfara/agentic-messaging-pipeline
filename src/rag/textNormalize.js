@@ -8,7 +8,7 @@
 // "costs") for near-zero complexity, but it will NOT catch irregular forms
 // or genuine synonyms ("course" vs "cohort" is a wording choice in the
 // catalogue text itself, not something stemming can fix — see
-// docs/interview-briefs/02-rag-implementation.md for the honest limitation
+// docs/design-notes/02-rag-implementation.md for the honest limitation
 // this implies: lexical retrieval cannot bridge a real vocabulary gap the
 // way embeddings can).
 

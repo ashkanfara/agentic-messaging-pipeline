@@ -1,4 +1,4 @@
-# Interview brief: observability
+# Design note: observability
 
 **What was built:** a canonical, flat event schema
 (`src/observability/eventSchema.js`) capturing one record per handled
@@ -22,7 +22,7 @@ JSON-lines log to stdout is something any log aggregator (CloudWatch on
 App Runner, the actual deployment target) picks up with zero extra
 infrastructure, and the `/metrics` endpoint gives a live summary without
 needing a separate metrics database. This is explicitly the "avoid fake
-enterprise complexity" call from the plan.
+enterprise complexity" concern here.
 
 **Privacy decision:** the event schema never includes raw message text.
 `LOG_VERBOSE` exists as an explicit, off-by-default guard for local

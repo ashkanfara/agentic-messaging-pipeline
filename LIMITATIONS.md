@@ -34,7 +34,7 @@ or data, and was built without ever copying-then-sanitizing anything real.
 ## What this repo DOES genuinely prove
 
 - The routing/guardrail/agent/retrieval/observability/escalation code is
-  real, tested (41 automated tests), and was run end-to-end multiple times
+  real, tested (50 automated tests), and was run end-to-end multiple times
   in this environment — as a Node process, inside a built Docker container,
   and via a real MCP client talking to a real MCP server subprocess talking
   to the real running HTTP service.
@@ -47,7 +47,7 @@ or data, and was built without ever copying-then-sanitizing anything real.
 - The MCP server has a genuine second consumer (the CLI), both verified
   working against the same escalation queue.
 
-## Production-system evidence boundary (referenced from the resume/LinkedIn work)
+## Production-system evidence boundary
 
 The real, private system processed live Instagram traffic across a small
 set of real conversations — 341 recorded executions across 6 distinct real

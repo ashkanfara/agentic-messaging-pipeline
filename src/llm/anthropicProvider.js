@@ -11,7 +11,7 @@
 export class AnthropicProvider {
   constructor(env = process.env) {
     this.apiKey = env.ANTHROPIC_API_KEY;
-    this.model = env.ANTHROPIC_MODEL || "claude-sonnet-4-5";
+    this.model = env.ANTHROPIC_MODEL || "claude-sonnet-5";
   }
 
   async complete({ systemPrompt, userMessage, context }) {

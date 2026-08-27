@@ -1,17 +1,17 @@
-# Interview brief: MCP — the honest weak case, and what changed it
+# Design note: MCP — the honest weak case, and what changed it
 
 **The default answer was "skip MCP."** For a single-consumer system (one
 webhook, one caller), wrapping internal functions as MCP tools adds a
-protocol layer with no one else to use it — that's the "weak case" flagged
-explicitly in the planning phase, and it's a genuine, unfavorable
-architectural finding, not something softened for the portfolio's benefit.
+protocol layer with no one else to use it — a genuine, unfavorable
+architectural finding, not something softened to make the write-up look
+better.
 
 **What changed it:** building `src/escalation/store.js` — closing a real
 gap that existed independently of MCP (an "escalated" outcome previously
 had nowhere for a human to actually see it) — created a genuine second
 consumer once a plain CLI (`scripts/review-escalations.js`) also needed to
 read the same queue. Two independent clients of the same capability is
-the condition the plan set for building MCP at all.
+the condition that justifies building MCP at all.
 
 **What was built:** `src/mcp/server.js`, exposing three tools over stdio —
 `list_open_escalations`, `resolve_escalation`, and `ask_catalogue` (the
@@ -29,10 +29,10 @@ rather than a shortcut.
 
 **Alternatives considered:** skip MCP entirely (the honest default, until
 the escalation queue existed); build MCP tools directly wrapping business
-logic with no real second consumer (rejected — this is the exact
-"keyword-driven" addition the plan explicitly forbade); expose the
-escalation queue only via a web dashboard (rejected — doesn't demonstrate
-MCP, which was the actual goal here once justified).
+logic with no real second consumer (rejected — exactly the kind of
+keyword-driven addition this repo otherwise avoids); expose the escalation
+queue only via a web dashboard (rejected — doesn't demonstrate MCP, which
+was the actual goal here once justified).
 
 **Failure modes:** the MCP server assumes the HTTP server is already
 running at `PIPELINE_BASE_URL` — if it's not, every tool call fails with a

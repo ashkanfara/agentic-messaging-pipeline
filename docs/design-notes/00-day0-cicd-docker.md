@@ -1,14 +1,14 @@
-# Interview brief: CI/CD + Docker
+# Design note: CI/CD + Docker
 
 **What was built:** a GitHub Actions workflow (`.github/workflows/ci.yml`)
-that installs dependencies, runs all 41 tests, runs both evaluation modes,
+that installs dependencies, runs all 50 tests, runs both evaluation modes,
 uploads the results as a build artifact, and separately builds the Docker
 image — on every push and PR. A `Dockerfile` that installs only production
 dependencies, copies `src/`, `eval/`, and `scripts/`, and runs the server
 with `LLM_PROVIDER=mock` by default.
 
 **Why:** this is close to free (a few hours) and is the single
-highest-credibility signal per hour of any item in the plan — it's the
+highest-credibility signal per hour of anything in this repo — it's the
 difference between "here's some code" and "here's code that's continuously
 verified to actually work." It's also the foundation the App Runner
 deployment (stage 5) builds on: the same image built and tested in CI is
@@ -20,8 +20,8 @@ passing, then builds the image). Splitting them means a broken test run
 fails fast without wasting a Docker build.
 
 **Alternatives considered:** GitLab CI / CircleCI — rejected only because
-GitHub is where the portfolio repo lives and Actions needs zero extra
-account setup. A multi-stage Dockerfile (separate build/run stages) was
+this repo already lives on GitHub and Actions needs zero extra account
+setup. A multi-stage Dockerfile (separate build/run stages) was
 considered and rejected as unnecessary — there's no compile step (plain
 JS), so a single stage installing prod deps is already minimal.
 
@@ -39,8 +39,7 @@ Built and ran the Docker image locally (`docker build`, `docker run`),
 verified `/healthz`, `/webhook`, `/metrics`, `/escalations` all respond
 correctly from inside the container. The GitHub Actions workflow itself has
 NOT been run by an actual GitHub Actions runner yet — that only happens on
-first push, which has not occurred (no publication overnight per the
-approved plan).
+first push, and this repo has not been pushed anywhere yet.
 
 **What you should be able to explain/demonstrate yourself:** why guardrails
 run before the LLM call in the pipeline this CI tests; how to read a failed

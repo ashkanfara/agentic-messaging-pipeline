@@ -1,21 +1,22 @@
 # Deployment: AWS App Runner
 
-**Status: NOT deployed.** This directory contains real, reviewable deployment
-configuration and exact steps — it stops short of actually creating any AWS
-resource, because that requires an AWS account, billing, and IAM credentials
-this environment does not have and should not create unattended overnight.
-See the root `claims-earned.md` — "live cloud deployment" stays in
-NOT YET DEFENSIBLE until this is actually run and verified.
+**Status: NOT deployed.** This directory contains real, reviewable
+deployment configuration and exact steps — it stops short of actually
+creating any AWS resource, because that requires an AWS account, billing,
+and IAM credentials that were not available while building this. See
+`LIMITATIONS.md`; this stays undeployed until it is actually run and
+verified against a real AWS account.
 
 ## Why App Runner (not Lambda+API Gateway, not GCP Cloud Run)
 
-Recorded in full in the audit's architectural-justification section; short
-version — this is a small, always-simple HTTP service (one Express app, no
-fan-out event handling that would favor Lambda's per-invocation model), AWS
-shows up more often than GCP across the AU AI-Solutions job postings this
-positioning work was based on, and App Runner deploys a container with
-materially less setup than Lambda+API Gateway (no cold-start tuning, no API
-Gateway resource/route wiring) for identical runtime behavior.
+This is a small, always-on HTTP service (one Express app, no fan-out
+event handling that would favor Lambda's per-invocation model). Within
+AWS, App Runner deploys a container with materially less setup than
+Lambda + API Gateway (no cold-start tuning, no API Gateway resource/route
+wiring) for identical runtime behavior on a workload that doesn't need
+scale-to-zero. AWS over GCP is a market-relevance call for the AU job
+market this was aimed at, not an architectural one — GCP Cloud Run would
+be an equally valid technical choice for the same service.
 
 ## Two ways to deploy this image — both real, both untested here
 
@@ -33,19 +34,18 @@ Gateway resource/route wiring) for identical runtime behavior.
 5. `docker push <account-id>.dkr.ecr.<region>.amazonaws.com/agentic-messaging-pipeline:latest`
 6. `aws apprunner create-service --service-name agentic-messaging-pipeline --source-configuration '{"ImageRepository":{"ImageIdentifier":"<account-id>.dkr.ecr.<region>.amazonaws.com/agentic-messaging-pipeline:latest","ImageRepositoryType":"ECR","ImageConfiguration":{"Port":"8080"}}}'`
 
-## What's actually blocking this tonight
+## What's actually blocking this
 
-- No AWS account/credentials are configured in this environment.
-- Creating one, or using an existing one, is a billing/account action —
-  explicitly out of scope for unattended overnight work per the approved
-  plan. This stops here rather than proceeding.
+No AWS account or credentials were available while building this, and
+creating/using one is a billing and account-level decision this repo
+doesn't make on its own. That stops here rather than proceeding.
 
 ## What IS verified without AWS
 
-- The exact container this would deploy (root `Dockerfile`) was built and
-  smoke-tested locally: `docker build` succeeds, the container serves
-  `/healthz`, `/webhook`, `/metrics`, and `/escalations` correctly, and the
-  MCP server + CLI both work against it end-to-end. See root README for the
-  commands and `docs/interview-briefs/05-deployment.md` for what that does
-  and doesn't prove about a real App Runner deploy (network/IAM/DNS
-  behavior in AWS itself is untested).
+The exact container this would deploy (root `Dockerfile`) was built and
+smoke-tested locally: `docker build` succeeds, the container serves
+`/healthz`, `/webhook`, `/metrics`, and `/escalations` correctly, and the
+MCP server + CLI both work against it end-to-end. See the root README for
+the commands, and `docs/design-notes/05-deployment.md` for what that does
+and doesn't prove about a real App Runner deploy (network/IAM/DNS
+behavior inside AWS itself is untested).

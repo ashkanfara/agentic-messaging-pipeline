@@ -1,5 +1,5 @@
 // Canonical shape for one processed-message event. Deliberately flat and
-// small — see docs/interview-briefs/04-observability.md for why a full
+// small — see docs/design-notes/04-observability.md for why a full
 // tracing/metrics stack (OpenTelemetry, Prometheus, etc.) was rejected as
 // disproportionate for this system's actual traffic and team size.
 

@@ -1,4 +1,4 @@
-# Interview brief: baseline evaluation harness
+# Design note: baseline evaluation harness
 
 **What was built:** a 24-case labeled synthetic test set
 (`eval/dataset/test_set.json`) covering echo, blocklist, opt-out, spam,

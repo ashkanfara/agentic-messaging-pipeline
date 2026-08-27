@@ -1,14 +1,15 @@
 // Deterministic stand-in for a real LLM call.
 //
-// WHY THIS EXISTS (be honest about this in interviews): a portfolio that
-// only works when a paid API key is present isn't independently testable,
-// isn't safe to run in CI without secrets, and isn't reproducible. This
-// mock is NOT a claim that it behaves like Claude — it's a fixed,
-// rule-based simulation used so routing/guardrail/RAG-wiring logic can be
-// tested deterministically. Real Claude behavior (src/llm/anthropicProvider.js)
-// is the actual production path and will differ, sometimes substantially,
-// from these canned outputs. The evaluation harness results in this repo
-// describe THIS system as tested (mock provider), not a live-Claude result.
+// A system that only works when a paid API key is present isn't
+// independently testable, isn't safe to run in CI without secrets, and
+// isn't reproducible. This mock is NOT a claim that it behaves like
+// Claude — it's a fixed, rule-based simulation used so
+// routing/guardrail/RAG-wiring logic can be tested deterministically.
+// Real Claude behavior (src/llm/anthropicProvider.js) is the actual
+// production path and will differ, sometimes substantially, from these
+// canned outputs. The evaluation results in this repo describe this
+// system as tested against the mock provider, not against a live Claude
+// call — see LIMITATIONS.md.
 
 import { SENTINELS } from "../guardrails/sentinels.js";
 import { tokenize } from "../rag/textNormalize.js";

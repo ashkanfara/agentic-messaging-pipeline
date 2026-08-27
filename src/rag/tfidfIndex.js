@@ -1,8 +1,8 @@
 // A from-scratch TF-IDF + cosine-similarity index.
 //
-// WHY TF-IDF INSTEAD OF EMBEDDINGS: see docs/architecture-diagrams.md and
-// the audit's justification table for the full reasoning. Short version —
-// this catalogue is ~10 short, lexically distinct facts. TF-IDF needs no
+// WHY TF-IDF INSTEAD OF EMBEDDINGS: see docs/design-notes/02-rag-implementation.md
+// for the full reasoning. Short version — this catalogue is ~10 short,
+// lexically distinct facts. TF-IDF needs no
 // external embedding API (no key, no cost, no network dependency, fully
 // reproducible in CI and in this evaluation harness), and at this vocabulary
 // size it performs the retrieval job correctly. Embeddings become the

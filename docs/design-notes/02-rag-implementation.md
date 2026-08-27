@@ -1,4 +1,4 @@
-# Interview brief: RAG implementation
+# Design note: RAG implementation
 
 **What was built:** a synthetic business catalogue
 (`src/rag/catalogue/services.json`, 10 facts about a fictional online
@@ -9,7 +9,7 @@ with light suffix-stripping (`src/rag/textNormalize.js`), and a retriever
 (`src/rag/retrieve.js`) matching the `{retrieve(query)}` interface the
 router expects.
 
-**Why (the specific use case, not "RAG because it's on job descriptions"):**
+**Why (the specific use case, not RAG for its own sake):**
 grounding factual business/service-info answers (pricing, schedule, refund
 policy) so the agent states real facts instead of guessing. The existing
 architecture doesn't solve this — the agent's persona prompt has no

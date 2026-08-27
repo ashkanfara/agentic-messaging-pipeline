@@ -1,4 +1,4 @@
-# Interview brief: before/after re-evaluation
+# Design note: before/after re-evaluation
 
 **What was built:** the identical `eval/harness.js` run a second time with
 retrieval enabled (`npm run eval:post-rag` → `eval/results/post_rag_results.json`),
