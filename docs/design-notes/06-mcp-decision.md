@@ -42,8 +42,9 @@ scale where it would genuinely matter (a support queue large enough that
 someone wants to query and act on it through their own tools, not a
 custom dashboard), the same honesty applied to RAG's catalogue size in
 `docs/design-notes/02-rag-implementation.md`. The two-consumer
-architecture is real and tested; the business need for it at Northline
-Studio's current size is not.
+architecture is real and tested; the business need for it at the size of
+"Northline Studio" (the fictional business behind the RAG catalogue — see
+README.md) is not.
 
 **Failure modes:** the MCP server assumes the HTTP server is already
 running at `PIPELINE_BASE_URL` — if it's not, every tool call fails with a
