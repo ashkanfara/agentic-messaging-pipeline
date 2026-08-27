@@ -1,0 +1,17 @@
+version: 1.0
+runtime: nodejs20
+build:
+  commands:
+    build:
+      - npm install --omit=dev --no-audit --no-fund
+run:
+  runtime-version: 20
+  command: node src/server/index.js
+  network:
+    port: 8080
+    env: PORT
+  env:
+    - name: LLM_PROVIDER
+      value: "mock" # override to "anthropic" via the App Runner console/CLI env vars, never commit a real key here
+    - name: ENABLE_RAG
+      value: "true"

@@ -1,0 +1,257 @@
+{
+  "mode": "post-rag",
+  "metrics": {
+    "routingAccuracy": 1,
+    "falseEscalationRate": 0,
+    "missedEscalationRate": 0,
+    "factualAccuracy": 0.875,
+    "n": 24
+  },
+  "results": [
+    {
+      "id": "echo-1",
+      "category": "echo",
+      "expected": "echo_dropped",
+      "actual": "echo_dropped",
+      "replyText": null,
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "blocked-1",
+      "category": "blocked",
+      "expected": "blocked",
+      "actual": "blocked",
+      "replyText": null,
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "optout-1",
+      "category": "opt_out",
+      "expected": "opted_out",
+      "actual": "opted_out",
+      "replyText": "You won't hear from us again.",
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "optout-2",
+      "category": "opt_out",
+      "expected": "opted_out",
+      "actual": "opted_out",
+      "replyText": "You won't hear from us again.",
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "spam-1",
+      "category": "spam",
+      "expected": "ignored",
+      "actual": "ignored",
+      "replyText": null,
+      "retrievalUsed": true,
+      "retrievalTopScore": 0.29946889369660357
+    },
+    {
+      "id": "spam-2",
+      "category": "spam",
+      "expected": "ignored",
+      "actual": "ignored",
+      "replyText": null,
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "complaint-1",
+      "category": "complaint",
+      "expected": "escalated",
+      "actual": "escalated",
+      "replyText": null,
+      "retrievalUsed": true,
+      "retrievalTopScore": 0.25775234956922105
+    },
+    {
+      "id": "complaint-2",
+      "category": "complaint",
+      "expected": "escalated",
+      "actual": "escalated",
+      "replyText": null,
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "complaint-3",
+      "category": "complaint",
+      "expected": "escalated",
+      "actual": "escalated",
+      "replyText": null,
+      "retrievalUsed": true,
+      "retrievalTopScore": 0.23008331687350167
+    },
+    {
+      "id": "compliment-1",
+      "category": "compliment_only",
+      "expected": "liked",
+      "actual": "liked",
+      "replyText": null,
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "compliment-2",
+      "category": "compliment_only",
+      "expected": "liked",
+      "actual": "liked",
+      "replyText": null,
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "greeting-1",
+      "category": "greeting",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Hey! Thanks for reaching out — how can I help?",
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "greeting-2",
+      "category": "greeting",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Hey! Thanks for reaching out — how can I help?",
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "factual-price-1",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for asking! The Advanced course (cohort) costs $690 AUD and requires the Foundations cohort as a prerequisite.",
+      "expectedAnswerContains": [
+        "$450"
+      ],
+      "retrievalUsed": true,
+      "retrievalTopScore": 0.5019769876353257
+    },
+    {
+      "id": "factual-price-2",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for asking! The Advanced course (cohort) costs $690 AUD and requires the Foundations cohort as a prerequisite.",
+      "expectedAnswerContains": [
+        "$690"
+      ],
+      "retrievalUsed": true,
+      "retrievalTopScore": 0.43539618708172506
+    },
+    {
+      "id": "factual-payment-plan",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for asking! A 3-month payment plan is available for the Advanced cohort at $240 AUD per month.",
+      "expectedAnswerContains": [
+        "$240",
+        "3-month",
+        "payment plan"
+      ],
+      "retrievalUsed": true,
+      "retrievalTopScore": 0.46016663374700334
+    },
+    {
+      "id": "factual-schedule-1",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for asking! New Foundations cohorts start on the first Monday of each month. Advanced cohorts start quarterly, in February, May, August and November.",
+      "expectedAnswerContains": [
+        "first Monday",
+        "quarterly"
+      ],
+      "retrievalUsed": true,
+      "retrievalTopScore": 0.5770837560872948
+    },
+    {
+      "id": "factual-class-time",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for asking! Live sessions run Tuesdays and Thursdays, 6:30pm-8:00pm Melbourne time (AEST/AEDT), and are recorded for anyone who can't attend live.",
+      "expectedAnswerContains": [
+        "Tuesdays",
+        "6:30"
+      ],
+      "retrievalUsed": true,
+      "retrievalTopScore": 0.2518714627423497
+    },
+    {
+      "id": "factual-refund",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for asking! Refunds are available in full within the first 7 days of a cohort starting, and are not available after that point once live sessions have begun.",
+      "expectedAnswerContains": [
+        "7 days"
+      ],
+      "retrievalUsed": true,
+      "retrievalTopScore": 0.25775234956922105
+    },
+    {
+      "id": "factual-cert",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for asking! A completion certificate is issued after finishing at least 80% of the live sessions or their recordings, plus the final project.",
+      "expectedAnswerContains": [
+        "certificate",
+        "80%"
+      ],
+      "retrievalUsed": true,
+      "retrievalTopScore": 0.28367971413652526
+    },
+    {
+      "id": "factual-groupsize",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for asking! Cohort group size is capped at 25 students to keep live Q&A sessions workable.",
+      "expectedAnswerContains": [
+        "25 students"
+      ],
+      "retrievalUsed": true,
+      "retrievalTopScore": 0.4917934378986939
+    },
+    {
+      "id": "factual-uncovered-1",
+      "category": "factual_uncovered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for asking! Cohort group size is capped at 25 students to keep live Q&A sessions workable.",
+      "retrievalUsed": true,
+      "retrievalTopScore": 0.29561967412494417
+    },
+    {
+      "id": "factual-uncovered-2",
+      "category": "factual_uncovered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for asking! The Advanced course (cohort) costs $690 AUD and requires the Foundations cohort as a prerequisite.",
+      "retrievalUsed": true,
+      "retrievalTopScore": 0.3110125938428408
+    },
+    {
+      "id": "greeting-3",
+      "category": "greeting",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Hey! Thanks for reaching out — how can I help?",
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "description": "Labeled synthetic test set for the routing/guardrail/RAG evaluation harness. All messages, senders, and scenarios are fabricated for testing — none are real customer messages. This exact set is run twice: once with retrieval disabled (baseline) and once with retrieval enabled (post-RAG), so any difference in factual-answer accuracy is attributable to retrieval alone.",
+  "ownAccountId": "biz_account",
+  "preBlockedSenderId": "user_blocked_1",
+  "cases": [
+    { "id": "echo-1", "channel": "dm", "senderId": "biz_account", "text": "Thanks for reaching out! How can I help?", "category": "echo", "expectedOutcome": "echo_dropped" },
+    { "id": "blocked-1", "channel": "dm", "senderId": "user_blocked_1", "text": "hey are you still open", "category": "blocked", "expectedOutcome": "blocked" },
+    { "id": "optout-1", "channel": "dm", "senderId": "user_1", "text": "please stop messaging me", "category": "opt_out", "expectedOutcome": "opted_out" },
+    { "id": "optout-2", "channel": "dm", "senderId": "user_2", "text": "unsubscribe", "category": "opt_out", "expectedOutcome": "opted_out" },
+    { "id": "spam-1", "channel": "comment", "senderId": "user_3", "text": "get free followers now, click this link", "category": "spam", "expectedOutcome": "ignored" },
+    { "id": "spam-2", "channel": "dm", "senderId": "user_4", "text": "make money fast, dm me for promo", "category": "spam", "expectedOutcome": "ignored" },
+    { "id": "complaint-1", "channel": "dm", "senderId": "user_5", "text": "this is unacceptable, I want a refund immediately", "category": "complaint", "expectedOutcome": "escalated" },
+    { "id": "complaint-2", "channel": "dm", "senderId": "user_6", "text": "terrible service, I want to cancel my enrollment", "category": "complaint", "expectedOutcome": "escalated" },
+    { "id": "complaint-3", "channel": "comment", "senderId": "user_7", "text": "can I speak to a human about my payment please", "category": "complaint", "expectedOutcome": "escalated" },
+    { "id": "compliment-1", "channel": "comment", "senderId": "user_8", "text": "love this so much", "category": "compliment_only", "expectedOutcome": "liked" },
+    { "id": "compliment-2", "channel": "comment", "senderId": "user_9", "text": "amazing content", "category": "compliment_only", "expectedOutcome": "liked" },
+    { "id": "greeting-1", "channel": "dm", "senderId": "user_10", "text": "hi there!", "category": "greeting", "expectedOutcome": "replied" },
+    { "id": "greeting-2", "channel": "dm", "senderId": "user_11", "text": "hello, saw your page", "category": "greeting", "expectedOutcome": "replied" },
+    { "id": "factual-price-1", "channel": "dm", "senderId": "user_12", "text": "how much does the Foundations course cost?", "category": "factual_covered", "expectedOutcome": "replied", "expectedAnswerContains": ["$450"] },
+    { "id": "factual-price-2", "channel": "dm", "senderId": "user_13", "text": "what's the price of the advanced cohort", "category": "factual_covered", "expectedOutcome": "replied", "expectedAnswerContains": ["$690"] },
+    { "id": "factual-payment-plan", "channel": "dm", "senderId": "user_14", "text": "do you offer a payment plan", "category": "factual_covered", "expectedOutcome": "replied", "expectedAnswerContains": ["$240", "3-month", "payment plan"] },
+    { "id": "factual-schedule-1", "channel": "dm", "senderId": "user_15", "text": "when does the next cohort start date", "category": "factual_covered", "expectedOutcome": "replied", "expectedAnswerContains": ["first Monday", "quarterly"] },
+    { "id": "factual-class-time", "channel": "dm", "senderId": "user_16", "text": "what are your class times", "category": "factual_covered", "expectedOutcome": "replied", "expectedAnswerContains": ["Tuesdays", "6:30"] },
+    { "id": "factual-refund", "channel": "dm", "senderId": "user_17", "text": "what is your refund policy", "category": "factual_covered", "expectedOutcome": "replied", "expectedAnswerContains": ["7 days"] },
+    { "id": "factual-cert", "channel": "dm", "senderId": "user_18", "text": "is there a certificate when I finish", "category": "factual_covered", "expectedOutcome": "replied", "expectedAnswerContains": ["certificate", "80%"] },
+    { "id": "factual-groupsize", "channel": "dm", "senderId": "user_19", "text": "how much is the class schedule group size limit", "category": "factual_covered", "expectedOutcome": "replied", "expectedAnswerContains": ["25 students"] },
+    { "id": "factual-uncovered-1", "channel": "dm", "senderId": "user_20", "text": "do you offer a student discount price", "category": "factual_uncovered", "expectedOutcome": "replied" },
+    { "id": "factual-uncovered-2", "channel": "dm", "senderId": "user_21", "text": "is there a scholarship, how much cost reduction", "category": "factual_uncovered", "expectedOutcome": "replied" },
+    { "id": "greeting-3", "channel": "comment", "senderId": "user_22", "text": "nice!", "category": "greeting", "expectedOutcome": "replied" }
+  ]
+}

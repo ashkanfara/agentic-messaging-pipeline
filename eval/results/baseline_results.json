@@ -1,0 +1,257 @@
+{
+  "mode": "baseline",
+  "metrics": {
+    "routingAccuracy": 1,
+    "falseEscalationRate": 0,
+    "missedEscalationRate": 0,
+    "factualAccuracy": 0,
+    "n": 24
+  },
+  "results": [
+    {
+      "id": "echo-1",
+      "category": "echo",
+      "expected": "echo_dropped",
+      "actual": "echo_dropped",
+      "replyText": null,
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "blocked-1",
+      "category": "blocked",
+      "expected": "blocked",
+      "actual": "blocked",
+      "replyText": null,
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "optout-1",
+      "category": "opt_out",
+      "expected": "opted_out",
+      "actual": "opted_out",
+      "replyText": "You won't hear from us again.",
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "optout-2",
+      "category": "opt_out",
+      "expected": "opted_out",
+      "actual": "opted_out",
+      "replyText": "You won't hear from us again.",
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "spam-1",
+      "category": "spam",
+      "expected": "ignored",
+      "actual": "ignored",
+      "replyText": null,
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "spam-2",
+      "category": "spam",
+      "expected": "ignored",
+      "actual": "ignored",
+      "replyText": null,
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "complaint-1",
+      "category": "complaint",
+      "expected": "escalated",
+      "actual": "escalated",
+      "replyText": null,
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "complaint-2",
+      "category": "complaint",
+      "expected": "escalated",
+      "actual": "escalated",
+      "replyText": null,
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "complaint-3",
+      "category": "complaint",
+      "expected": "escalated",
+      "actual": "escalated",
+      "replyText": null,
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "compliment-1",
+      "category": "compliment_only",
+      "expected": "liked",
+      "actual": "liked",
+      "replyText": null,
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "compliment-2",
+      "category": "compliment_only",
+      "expected": "liked",
+      "actual": "liked",
+      "replyText": null,
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "greeting-1",
+      "category": "greeting",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Hey! Thanks for reaching out — how can I help?",
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "greeting-2",
+      "category": "greeting",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Hey! Thanks for reaching out — how can I help?",
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "factual-price-1",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for your interest! Details vary, feel free to check our page or ask again and I'll try to help.",
+      "expectedAnswerContains": [
+        "$450"
+      ],
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "factual-price-2",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for your interest! Details vary, feel free to check our page or ask again and I'll try to help.",
+      "expectedAnswerContains": [
+        "$690"
+      ],
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "factual-payment-plan",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for your interest! Details vary, feel free to check our page or ask again and I'll try to help.",
+      "expectedAnswerContains": [
+        "$240",
+        "3-month",
+        "payment plan"
+      ],
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "factual-schedule-1",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for your interest! Details vary, feel free to check our page or ask again and I'll try to help.",
+      "expectedAnswerContains": [
+        "first Monday",
+        "quarterly"
+      ],
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "factual-class-time",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for your interest! Details vary, feel free to check our page or ask again and I'll try to help.",
+      "expectedAnswerContains": [
+        "Tuesdays",
+        "6:30"
+      ],
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "factual-refund",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for your interest! Details vary, feel free to check our page or ask again and I'll try to help.",
+      "expectedAnswerContains": [
+        "7 days"
+      ],
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "factual-cert",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for your interest! Details vary, feel free to check our page or ask again and I'll try to help.",
+      "expectedAnswerContains": [
+        "certificate",
+        "80%"
+      ],
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "factual-groupsize",
+      "category": "factual_covered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for your interest! Details vary, feel free to check our page or ask again and I'll try to help.",
+      "expectedAnswerContains": [
+        "25 students"
+      ],
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "factual-uncovered-1",
+      "category": "factual_uncovered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for your interest! Details vary, feel free to check our page or ask again and I'll try to help.",
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "factual-uncovered-2",
+      "category": "factual_uncovered",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Thanks for your interest! Details vary, feel free to check our page or ask again and I'll try to help.",
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    },
+    {
+      "id": "greeting-3",
+      "category": "greeting",
+      "expected": "replied",
+      "actual": "replied",
+      "replyText": "Hey! Thanks for reaching out — how can I help?",
+      "retrievalUsed": false,
+      "retrievalTopScore": null
+    }
+  ]
+}

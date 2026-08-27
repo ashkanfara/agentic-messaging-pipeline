@@ -1,0 +1,15 @@
+{
+  "business": "Fictional business used only for this reference implementation: \"Northline Studio\" — a fictional cohort-based online course business. No real client, employer, or business data appears anywhere in this file.",
+  "entries": [
+    { "id": "course-foundations", "topic": "pricing", "text": "The Foundations course (cohort) costs $450 AUD, paid once, and includes lifetime access to that cohort's recordings." },
+    { "id": "course-advanced", "topic": "pricing", "text": "The Advanced course (cohort) costs $690 AUD and requires the Foundations cohort as a prerequisite." },
+    { "id": "payment-plan", "topic": "pricing", "text": "A 3-month payment plan is available for the Advanced cohort at $240 AUD per month." },
+    { "id": "start-dates", "topic": "schedule", "text": "New Foundations cohorts start on the first Monday of each month. Advanced cohorts start quarterly, in February, May, August and November." },
+    { "id": "class-times", "topic": "schedule", "text": "Live sessions run Tuesdays and Thursdays, 6:30pm-8:00pm Melbourne time (AEST/AEDT), and are recorded for anyone who can't attend live." },
+    { "id": "refund-policy", "topic": "policy", "text": "Refunds are available in full within the first 7 days of a cohort starting, and are not available after that point once live sessions have begun." },
+    { "id": "cert-policy", "topic": "policy", "text": "A completion certificate is issued after finishing at least 80% of the live sessions or their recordings, plus the final project." },
+    { "id": "group-size", "topic": "format", "text": "Cohort group size is capped at 25 students to keep live Q&A sessions workable." },
+    { "id": "prereqs", "topic": "format", "text": "Foundations has no prerequisites. Advanced requires completion of Foundations or equivalent prior experience, assessed via a short application form." },
+    { "id": "support-channel", "topic": "support", "text": "Enrolled students get access to a private community channel for questions between live sessions, monitored on weekdays." }
+  ]
+}
