@@ -34,6 +34,17 @@ keyword-driven addition this repo otherwise avoids); expose the escalation
 queue only via a web dashboard (rejected — doesn't demonstrate MCP, which
 was the actual goal here once justified).
 
+**A caveat worth stating plainly:** at the original system's actual scale
+(a handful of real conversations), a single person would just check the
+CLI or a spreadsheet — they would not build an MCP server to review a
+handful of escalations. This is built to demonstrate the pattern at a
+scale where it would genuinely matter (a support queue large enough that
+someone wants to query and act on it through their own tools, not a
+custom dashboard), the same honesty applied to RAG's catalogue size in
+`docs/design-notes/02-rag-implementation.md`. The two-consumer
+architecture is real and tested; the business need for it at Northline
+Studio's current size is not.
+
 **Failure modes:** the MCP server assumes the HTTP server is already
 running at `PIPELINE_BASE_URL` — if it's not, every tool call fails with a
 fetch error rather than a helpful message. `list_open_escalations` has no
